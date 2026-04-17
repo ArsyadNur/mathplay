@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathPlay - Elevate Your Mind</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="ornaments">
+        <div class="star s-1">✦</div>
+        <div class="star s-2">✨</div>
+        <div class="star s-3">✧</div>
+        <div class="star s-4">✨</div>
+    </div>
+
+    <div class="container fade-in">
+        <header class="glass-panel">
+            <div class="logo">Math<span>Play</span>.</div>
+            <button id="theme-toggle" class="theme-btn">☾ Dark</button>
+        </header>
+
+        <!-- SCREEN 0: Pilihan Mode Utama -->
+        <main id="screen-mode-selection" class="game-card glass-panel" style="display: block;">
+            <h2 class="welcome-title">Pilih Mode Game 🎮</h2>
+            <p class="welcome-subtitle">Tentukan gaya main favoritmu hari ini!</p>
+            <div class="mode-cards">
+                <div class="mode-card" id="btn-mode-sendiri">
+                    <div class="mode-icon">👤</div>
+                    <h3>Mode Sendiri</h3>
+                    <p>Latihan tanpa henti, tanpa batasan waktu & aman dari kompetisi rank.</p>
+                </div>
+                <div class="mode-card" id="btn-mode-bersama">
+                    <div class="mode-icon">👥</div>
+                    <h3>Mode Bersama</h3>
+                    <p>Bersaing 10 ronde kuis dengan timer untuk merebutkan takhta leaderboard!</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- SCREEN 1A: Setup Mode Sendiri -->
+        <main id="screen-single-setup" class="game-card glass-panel" style="display: none;">
+            <button class="btn secondary back-to-mode-btn"
+                style="padding: 10px 20px; font-size: 0.9rem; margin-bottom: 20px;">« Kembali</button>
+            <h2 class="welcome-title">Mode Mandiri 🌱</h2>
+            <p class="welcome-subtitle">Pemanasan asah otak santai.</p>
+
+            <div class="level-selector" style="justify-content: center; margin-bottom: 30px;">
+                <select id="level-single">
+                    <option value="sd">Elementary 🌱</option>
+                    <option value="smp">Middle School 🚀</option>
+                    <option value="sma">High School 🪐</option>
+                    <option value="kuliah">University 🤯</option>
+                </select>
+            </div>
+
+            <button id="start-single-btn" class="btn primary">Mulai Latihan 🏃‍♂️</button>
+        </main>
+
+        <!-- SCREEN 1B: Setup Mode Bersama -->
+        <main id="screen-multiplayer-setup" class="game-card glass-panel" style="display: none;">
+            <button class="btn secondary back-to-mode-btn"
+                style="padding: 10px 20px; font-size: 0.9rem; margin-bottom: 20px;">« Kembali</button>
+            <h2 class="welcome-title">Persiapan Mabar ⚔️</h2>
+            <p class="welcome-subtitle">Masukkan namamu untuk memperebutkan klasemen.</p>
+
+            <!-- Radar Lawan (Info Opponent) -->
+            <div class="opponent-widget">
+                <h3>🎭 Daftar Calon Lawan/Klasemen:</h3>
+                <div id="opponent-list" class="opponent-list">
+                    <!-- Data diload dari JS -->
+                </div>
+            </div>
+
+            <div class="input-container" style="margin-bottom: 15px;">
+                <input type="text" id="username" placeholder="Lebokno jenengmu su.." autocomplete="off">
+            </div>
+
+            <div class="level-selector" style="justify-content: center; margin-bottom: 30px; flex-wrap: wrap;">
+                <select id="level-multi" disabled style="opacity: 0.5;">
+                    <option value="sd">Elementary 🌱</option>
+                    <option value="smp">Middle School 🚀</option>
+                    <option value="sma">High School 🪐</option>
+                    <option value="kuliah">University 🤯</option>
+                </select>
+                <div id="dev-lock-msg"
+                    style="width: 100%; text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">
+                    Hanya developer yang bisa mengubah level</div>
+            </div>
+
+            <button id="start-multi-btn" class="btn primary">Gas Mabar 🎮</button>
+        </main>
+
+        <!-- SCREEN 2: Panel Game -->
+        <main id="screen-game" class="game-card glass-panel" style="display: none;">
+            <div class="game-header">
+                <!-- Elemen badge yang dinamis -->
+                <div class="stat-badge" id="badge-question">Soal: <span id="question-count">1/10</span></div>
+                <div class="stat-badge timer-badge" id="timer-badge">⏱ <span id="timer">30</span>s</div>
+                <div class="stat-badge">Skor: <span id="score">0</span></div>
+                <!-- Tombol keluar paksa -->
+                <button class="btn secondary back-to-mode-btn" style="padding: 5px 10px; font-size: 0.8rem;"
+                    id="quit-game-btn">Akhiri ✖</button>
+            </div>
+
+            <div class="question-container">
+                <h2 id="question">Memuat soal...</h2>
+            </div>
+
+            <div class="options-container" id="options-container" style="display: none;">
+                <!-- Choice buttons injected by JS -->
+            </div>
+
+            <div class="input-container" id="input-container">
+                <input type="number" id="answer" placeholder="Ketik jawaban..." autocomplete="off">
+            </div>
+
+            <div id="feedback" class="feedback">Ready when you are! ⚡</div>
+
+            <div class="actions">
+                <button id="submit-btn" class="btn primary">Cek Jawaban ✨</button>
+                <button id="next-btn" class="btn secondary" style="display: none;">Gas Lanjut ➔</button>
+            </div>
+        </main>
+
+        <!-- SCREEN 3: Papan Peringkat / Leaderboard (Khusus Multiplayer) -->
+        <main id="screen-leaderboard" class="game-card glass-panel" style="display: none;">
+            <h2 class="welcome-title">🏆 Hall of Fame 🏆</h2>
+            <p class="welcome-subtitle" id="podium-message" style="margin-bottom: 25px;"></p>
+
+            <div id="podium-container" class="podium-container"></div>
+            <div id="leaderboard-list" class="leaderboard-list"></div>
+
+            <button class="btn primary back-to-mode-btn" style="margin-top: 25px;">Ke Menu Utama 🏠</button>
+        </main>
+
+        <footer>
+            <p>created by SyadNoLimit</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
